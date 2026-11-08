@@ -1,0 +1,37 @@
+﻿using System;
+
+namespace PlasticTrees.Logging {
+  /// <summary>
+  /// Writes log messages to one or more configured outputs.
+  /// </summary>
+  public interface ILogger {
+    /// <summary>Writes a message at the specified level.</summary>
+    /// <param name="level">The severity of the message.</param>
+    /// <param name="message">The message to write.</param>
+    void Log(LogLevel level, string message);
+
+    /// <summary>Formats and writes a message at the specified level.</summary>
+    /// <param name="level">The severity of the message.</param>
+    /// <param name="format">A composite format string.</param>
+    /// <param name="args">The values used to format the message.</param>
+    void Log(LogLevel level, string format, params object?[]? args);
+
+    /// <summary>Writes an exception at the specified level.</summary>
+    /// <param name="level">The severity of the message.</param>
+    /// <param name="ex">The exception to write.</param>
+    void Log(LogLevel level, Exception? ex);
+
+    /// <summary>Writes a message and exception at the specified level.</summary>
+    /// <param name="level">The severity of the message.</param>
+    /// <param name="ex">The associated exception.</param>
+    /// <param name="message">The message to write.</param>
+    void Log(LogLevel level, Exception? ex, string message);
+
+    /// <summary>Formats and writes a message and exception at the specified level.</summary>
+    /// <param name="level">The severity of the message.</param>
+    /// <param name="ex">The associated exception.</param>
+    /// <param name="format">A composite format string.</param>
+    /// <param name="args">The values used to format the message.</param>
+    void Log(LogLevel level, Exception? ex, string format, params object?[]? args);
+  }
+}
