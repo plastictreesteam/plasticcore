@@ -1,4 +1,11 @@
-﻿using System;
+﻿/*
+ * Copyright (c) 2026 The Plastic Trees Team
+ * This file is apart of the Plastic Trees Core project,
+ * which is licensed under the MIT License. See the
+ * LICENSE file in the project root for more information.
+ */
+
+using System;
 using PlasticTrees.IO;
 
 namespace PlasticTrees.Configuration {
@@ -9,7 +16,7 @@ namespace PlasticTrees.Configuration {
     /// <summary>
     /// Invoked whenever any property/configuration item has been changed.
     /// </summary>
-    event EventHandler<ConfigurationChangedEventArgs> ConfigurationChanged;
+    event EventHandler<ConfigurationChangedEventArgs>? ConfigurationChanged;
 
     /// <summary>
     /// Loads a configuration file specified in <paramref name="configurationFile"/>.
@@ -32,7 +39,7 @@ namespace PlasticTrees.Configuration {
     /// Though it's important to note that the value itself can also be <see langword="null"/>,
     /// if it was specified to be <see langword="null"/> or an empty string.
     /// </returns>
-    object Get(string key);
+    object? Get(string key);
     
     /// <summary>
     /// Tries to get a configuration value from its <paramref name="key"/>.
@@ -45,7 +52,7 @@ namespace PlasticTrees.Configuration {
     /// can also be <see langword="null"/>, if it was specified to be <see langword="null"/>
     /// or an empty string.
     /// </returns>
-    T Get<T>(string key);
+    T? Get<T>(string key);
     
     /// <summary>
     /// Sets the value of a configuration item that's been referred to
@@ -53,7 +60,7 @@ namespace PlasticTrees.Configuration {
     /// </summary>
     /// <param name="key">The key name of the configuration item.</param>
     /// <param name="value">The new value to set to that configuration item.</param>
-    void Set(string key, object value);
+    void Set(string key, object? value);
     
     /// <summary>
     /// Removes a configuration item by its <paramref name="key"/>.
@@ -76,6 +83,6 @@ namespace PlasticTrees.Configuration {
     /// Though it's important to note that the value itself can also be <see langword="null"/>,
     /// if it was specified to be <see langword="null"/> or an empty string.
     /// </returns>
-    object this[string key] { get; set; }
+    object? this[string key] { get; set; }
   }
 }

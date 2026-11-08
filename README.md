@@ -1,8 +1,8 @@
-# Cereon
+# Plastic Trees Core
 
-Cereon is a .NET integrated development framework that aims to be lightweight as much as possible.
+Our core library for our .NET projects.
 
 ## License
 
-Cereon and its components is proprietary, and can not be redistributed and used without the explicit
-permission from [@imthys](https://github.com/imthys). See [LICENSE](LICENSE) for more information.
+The Plastic Trees Core Utility Library is licensed under the MIT License. See
+[LICENSE](LICENSE) for more information.

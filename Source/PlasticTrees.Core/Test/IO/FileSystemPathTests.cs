@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using Xunit;
 
@@ -449,7 +450,7 @@ namespace PlasticTrees.IO {
     public void ImplicitConversion_ToString_ReturnsInnerPath() {
       var path = new FileSystemPath("a/b");
 
-      string? result = path;
+      string result = path;
 
       Assert.Equal(P("a", "b"), result);
     }
@@ -492,7 +493,7 @@ namespace PlasticTrees.IO {
     public void Equals_NullPath_ReturnsFalse() {
       var a = new FileSystemPath("a");
 
-      Assert.False(a.Equals((FileSystemPath?)null));
+      Assert.False(a.Equals(null));
     }
 
     [Fact]
@@ -511,11 +512,12 @@ namespace PlasticTrees.IO {
     }
 
     [Fact]
+    [SuppressMessage("ReSharper", "SuspiciousTypeConversion.Global")]
     public void Equals_Object_DifferentType_ReturnsFalse() {
       var a = new FileSystemPath("a");
 
       Assert.False(a.Equals((object)"a"));
-      Assert.False(a.Equals((object)42));
+      Assert.False(a.Equals(42));
     }
 
     [Fact]

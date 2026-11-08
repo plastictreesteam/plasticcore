@@ -1,4 +1,11 @@
-﻿using System;
+﻿/*
+ * Copyright (c) 2026 The Plastic Trees Team
+ * This file is apart of the Plastic Trees Core project,
+ * which is licensed under the MIT License. See the
+ * LICENSE file in the project root for more information.
+ */
+
+using System;
 
 namespace PlasticTrees {
   /// <summary>
@@ -13,7 +20,7 @@ namespace PlasticTrees {
     /// <summary>
     /// The value of the property.
     /// </summary>
-    public object Value { get; }
+    public object? Value { get; }
 
     /// <summary>
     /// 
@@ -21,7 +28,7 @@ namespace PlasticTrees {
     /// <param name="key"></param>
     /// <param name="value"></param>
     /// <exception cref="ArgumentNullException"></exception>
-    public ConfigurationChangedEventArgs(string key, object value) {
+    public ConfigurationChangedEventArgs(string key, object? value) {
       Key = key ?? throw new ArgumentNullException(nameof(key));
       Value = value;
     }
