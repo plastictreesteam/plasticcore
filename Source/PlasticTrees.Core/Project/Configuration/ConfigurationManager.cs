@@ -9,7 +9,7 @@ using PlasticTrees.IO;
 
 namespace PlasticTrees.Configuration {
   /// <inheritdoc cref="IConfigurationManager"/>
-  public class ConfigurationManager : DisposableObject, IConfigurationManager, INotifyPropertyChanging, INotifyPropertyChanged {
+  public class ConfigurationManager : IConfigurationManager, IDisposable, INotifyPropertyChanging, INotifyPropertyChanged {
     /// <inheritdoc/>
     public event PropertyChangingEventHandler? PropertyChanging;
     
@@ -18,6 +18,11 @@ namespace PlasticTrees.Configuration {
     
     /// <inheritdoc/>
     public event EventHandler<ConfigurationChangedEventArgs>? ConfigurationChanged;
+    
+    /// <summary>
+    /// Determines whether this object has been disposed or not.
+    /// </summary>
+    public bool IsDisposed { get; private set; }
     
     private readonly object _lock = new();
     private readonly bool _saveOnDispose;
@@ -123,9 +128,14 @@ namespace PlasticTrees.Configuration {
     }
 
     /// <inheritdoc/>
-    protected override void DisposeManagedResources() {
+    public void Dispose() {
+      if (IsDisposed)
+        return;
+      
       if (_saveOnDispose)
         Save();
+
+      IsDisposed = true;
     }
 
     /// <summary>

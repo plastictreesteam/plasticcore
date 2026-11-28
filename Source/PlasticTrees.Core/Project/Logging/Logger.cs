@@ -11,11 +11,16 @@ using System.Diagnostics;
 using System.Globalization;
 
 namespace PlasticTrees.Logging {
-  internal sealed class Logger : DisposableObject, ILogger {
+  internal sealed class Logger : ILogger, IDisposable {
     private readonly IList<ILogOutput> _outputs;
     private readonly LogLevel _minimumLevel;
     private readonly object _sync = new();
 
+    /// <summary>
+    /// Determines whether this object has been disposed or not.
+    /// </summary>
+    public bool IsDisposed { get; private set; }
+    
     public Logger(IList<ILogOutput> outputs, LogLevel minimumLevel) {
       _outputs = outputs;
       _minimumLevel = minimumLevel;
@@ -42,14 +47,14 @@ namespace PlasticTrees.Logging {
     }
 
     private static string Format(string format, object?[]? args) {
-      if (format == null) throw new ArgumentNullException(nameof(format));
-      return string.Format(CultureInfo.InvariantCulture, format, args ?? []);
+      return format == null ? throw new ArgumentNullException(nameof(format)) : string.Format(CultureInfo.InvariantCulture, format, args ?? []);
     }
 
     private void Write(LogLevel level, string message, Exception? exception) {
+      if (IsDisposed)
+        throw new ObjectDisposedException(nameof(Logger));
+      
       lock (_sync) {
-        ThrowIfDisposed();
-
         if (level < _minimumLevel)
           return;
 
@@ -79,11 +84,16 @@ namespace PlasticTrees.Logging {
       return null;
     }
 
-    protected override void DisposeManagedResources() {
+    public void Dispose() {
+      if (IsDisposed)
+        return;
+      
       lock (_sync) {
         foreach (var output in _outputs)
           output.Dispose();
       }
+
+      IsDisposed = true;
     }
   }
 }

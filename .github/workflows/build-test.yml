@@ -1,0 +1,95 @@
+name: Build and Test
+
+on:
+  push:
+    branches: ["master"]
+    paths:
+      - ".github/workflows/**"
+      - "src/**"
+      - "Directory.Build.props"
+      - "Directory.Packages.props"
+      - "global.json"
+      - "*.sln"
+      - "*.slnf"
+      - "*.slnx"
+      - "NuGet.Config"
+
+  pull_request:
+    branches: ["master"]
+    paths:
+      - ".github/workflows/**"
+      - "src/**"
+      - "Directory.Build.props"
+      - "Directory.Packages.props"
+      - "global.json"
+      - "*.sln"
+      - "*.slnf"
+      - "*.slnx"
+      - "NuGet.Config"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.os }} / ${{ matrix.configuration }}
+
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - windows-latest
+          - ubuntu-latest
+          - macos-latest
+
+        configuration:
+          - Debug
+          - Release
+
+        dotnet:
+          - "8.0"
+
+    env:
+      BUILD_CONFIGURATION: ${{ matrix.configuration }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ matrix.dotnet }}
+
+      - name: Show .NET environment
+        run: dotnet --info
+
+      - name: Install Windows .NET Framework targeting pack
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: choco install netfx-4.7.2-devpack -y
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build
+        run: >
+          dotnet build
+          --configuration ${{ matrix.configuration }}
+          --no-restore
+          /p:CI=true
+
+      - name: Run unit tests
+        run: >
+          dotnet test
+          --framework net8.0
+          --configuration ${{ matrix.configuration }}
+          --no-build
+          --no-restore
+          --logger "console;verbosity=normal"

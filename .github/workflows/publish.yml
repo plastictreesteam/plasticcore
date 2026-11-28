@@ -1,77 +1,198 @@
 name: Publish NuGet Package
 
-permissions:
-  contents: write
-  packages: write
-
 on:
   release:
     types: [published]
+
   workflow_dispatch:
     inputs:
       release_type:
-        description: 'Type of release event to simulate (e.g., published)'
+        description: "Type of release"
+        type: choice
+        options:
+          - published
+          - prereleased
         required: true
-        default: 'published'
+        default: published
+
       version:
-        description: 'Version to use for the package'
+        description: "NuGet package version (without v prefix)"
         required: true
-        default: '0.0.9'
+        type: string
+        default: "0.0.9"
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: nuget-publish-${{ github.repository }}-${{ github.event.release.tag_name || inputs.version }}
+  cancel-in-progress: false
 
 jobs:
   publish:
+    name: Build and Publish NuGet Package
     runs-on: windows-latest
+
     env:
-      RELEASE_TYPE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.release_type || github.event.release.prerelease && 'prereleased' || 'published' }}
-      VERSION: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.version || github.event.release.tag_name }}
+      CONFIGURATION: Release
+      RELEASE_TYPE: ${{ inputs.release_type || (github.event.release.prerelease && 'prereleased' || 'published') }}
+      RELEASE_VERSION: ${{ inputs.version || github.event.release.tag_name }}
 
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v6
 
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: "8.0.x"
+
+      - name: Display .NET environment
+        run: dotnet --info
+
+      - name: Install Windows .NET Framework targeting pack
+        shell: powershell
+        run: choco install netfx-4.7.2-devpack -y
+
+      - name: Determine package metadata
+        id: metadata
+        shell: pwsh
+        run: |
+          $version = $env:RELEASE_VERSION -replace '^[vV]', ''
+          $releaseType = $env:RELEASE_TYPE
+
+          if ($releaseType -notin @("published", "prereleased")) {
+            throw "Invalid release type: $releaseType"
+          }
+
+          $pattern = '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
+
+          if ($version -notmatch $pattern) {
+            throw "Invalid NuGet package version: $version"
+          }
+
+          if ($releaseType -eq "prereleased" -and $version -notmatch '-') {
+            throw "Prerelease versions must include a prerelease suffix, e.g. 0.0.9-beta.1"
+          }
+
+          if ($releaseType -eq "published" -and $version -match '-') {
+            throw "Stable releases must not contain a prerelease suffix."
+          }
+
+          Write-Host "Release type: $releaseType"
+          Write-Host "Package version: $version"
+
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+          $notes = ""
+
+          if ($env:GITHUB_EVENT_NAME -eq "release") {
+            $event = Get-Content $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
+            $notes = [string]$event.release.body
+          }
+          else {
+            $notes = "Manual publication of version $version."
+          }
+
+          $delimiter = "NOTES_$([guid]::NewGuid().ToString('N'))"
+
+          "release_notes<<$delimiter" >> $env:GITHUB_OUTPUT
+          $notes >> $env:GITHUB_OUTPUT
+          "$delimiter" >> $env:GITHUB_OUTPUT
 
       - name: Restore dependencies
         run: dotnet restore
 
-      - name: Determine configuration
-        run: |
-          if ($env:RELEASE_TYPE -eq "prereleased") {
-            Write-Output "Configuration=Debug" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-            Write-Output "PackageVersion=${env:VERSION}" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-          } else {
-            Write-Output "Configuration=Release" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-            Write-Output "PackageVersion=${env:VERSION}" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-          }
-
       - name: Build project
-        run: dotnet build --no-restore -c ${{ env.Configuration }} /p:GITHUB_RUN_NUMBER=${{ github.run_number }}
+        run: >
+          dotnet build
+          --configuration ${{ env.CONFIGURATION }}
+          --no-restore
+          /p:CI=true
+          /p:ContinuousIntegrationBuild=true
+          /p:Version=${{ steps.metadata.outputs.version }}
+          /p:GITHUB_RUN_NUMBER=${{ github.run_number }}
 
-      - name: Prepare release notes
+      - name: Run unit tests
+        run: >
+          dotnet test
+          --framework net8.0
+          --configuration ${{ env.CONFIGURATION }}
+          --no-build
+          --no-restore
+
+      - name: Prepare NuGet output directory
         shell: pwsh
         run: |
-          $notes = @"
-          ${{ github.event_name == 'workflow_dispatch' && 'Manual run – no release notes provided.' || github.event.release.body }}
-          "@
-          $escaped = $notes -replace '"', '\"' -replace "`r?`n", ' '
-          "PackageReleaseNotes=$escaped" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          if (Test-Path "nupkgs") {
+            Remove-Item "nupkgs" -Recurse -Force
+          }
 
-      - name: Pack the NuGet package
-        run: dotnet pack --no-build -c ${{ env.Configuration }} -o nupkgs
+          New-Item -ItemType Directory -Path "nupkgs" -Force | Out-Null
 
-      - name: Publish to NuGet.org
+      - name: Pack NuGet package
+        shell: pwsh
+        env:
+          PACKAGE_RELEASE_NOTES: ${{ steps.metadata.outputs.release_notes }}
         run: |
-            dotnet nuget push "nupkgs\*.nupkg" `
-            --api-key "${{ secrets.NUGET_API_KEY }}" `
-            --source "https://api.nuget.org/v3/index.json"
+          dotnet pack `
+            --no-build `
+            --no-restore `
+            --configuration $env:CONFIGURATION `
+            --output nupkgs `
+            "-p:Version=${{ steps.metadata.outputs.version }}" `
+            "-p:PackageVersion=${{ steps.metadata.outputs.version }}" `
+            "-p:PackageReleaseNotes=$env:PACKAGE_RELEASE_NOTES"
 
-      - name: Push to GitHub Packages
+      - name: Display generated packages
+        shell: pwsh
         run: |
-            dotnet nuget push "nupkgs\*.nupkg" `
-            --api-key "${{ secrets.GITHUB_TOKEN }}" `
-            --source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json"
+          $packages = Get-ChildItem "nupkgs" -Filter "*.nupkg"
+
+          if (-not $packages) {
+            throw "No NuGet packages were generated."
+          }
+
+          $packages | ForEach-Object {
+            Write-Host "$($_.Name) - $($_.Length) bytes"
+          }
+
+      # TODO: publish to NuGet when Cereon is ready.
+      # - name: Publish to NuGet.org
+      #   if: github.event_name == 'release' && !github.event.release.prerelease
+      #   run: |
+      #     $packages = Get-ChildItem -Path "nupkgs" -Filter "*.nupkg" -File
+      #     if (-not $packages) {
+      #       throw "No NuGet packages found."
+      #     }
+      #     foreach ($package in $packages) {
+      #       Write-Host "Publishing $($package.Name)..."
+      #       dotnet nuget push $package.FullName `
+      #         --api-key "$env:GITHUB_TOKEN" `
+      #         --source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" `
+      #         --skip-duplicate
+      #       if ($LASTEXITCODE -ne 0) {
+      #         throw "Failed to publish $($package.Name)"
+      #       }
+      #     }
+
+      - name: Publish to GitHub Packages
+        shell: pwsh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $packages = Get-ChildItem -Path "nupkgs" -Filter "*.nupkg" -File
+          if (-not $packages) {
+            throw "No NuGet packages found."
+          }
+          foreach ($package in $packages) {
+            Write-Host "Publishing $($package.Name)..."
+            dotnet nuget push $package.FullName `
+              --api-key "$env:GITHUB_TOKEN" `
+              --source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" `
+              --skip-duplicate
+            if ($LASTEXITCODE -ne 0) {
+              throw "Failed to publish $($package.Name)"
+            }
+          }

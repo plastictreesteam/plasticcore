@@ -1,6 +1,7 @@
 <Project>
 	<PropertyGroup>
 		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <NoWarn>$(NoWarn);NU1507</NoWarn>
     
     <NETCoreVersion>10.0.14</NETCoreVersion>
     <SentryVersion>6.12.1</SentryVersion>
