@@ -6,6 +6,7 @@
  */
 
 using System;
+using System.Runtime.Serialization;
 
 namespace PlasticTrees.Core {
 
@@ -18,7 +19,7 @@ namespace PlasticTrees.Core {
     [Obsolete]
 #endif
     protected LocalizationStringNotFoundException(
-    System.Runtime.Serialization.SerializationInfo info,
-    System.Runtime.Serialization.StreamingContext context) : base(info, context) { }
+    SerializationInfo info,
+    StreamingContext context) : base(info, context) { }
   }
 }
