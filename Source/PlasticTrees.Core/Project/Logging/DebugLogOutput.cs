@@ -6,6 +6,7 @@
  */
 
 using System;
+using System.Diagnostics;
 
 namespace PlasticTrees.Logging {
 
@@ -14,7 +15,7 @@ namespace PlasticTrees.Logging {
     /// <inheritdoc />
     public void Write(LogEvent logEvent) {
       if (logEvent == null) throw new ArgumentNullException(nameof(logEvent));
-      System.Diagnostics.Debug.WriteLine(logEvent.ToString());
+      Debug.WriteLine(logEvent.ToString());
     }
     /// <inheritdoc />
     public void Dispose() {

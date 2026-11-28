@@ -15,7 +15,7 @@ namespace PlasticTrees {
     /// <summary>
     /// Determines whether this object has been disposed or not.
     /// </summary>
-    public bool IsDisposed { get; private set; } = false;
+    public bool IsDisposed { get; private set; }
 
     /// <summary>
     /// 
@@ -45,7 +45,7 @@ namespace PlasticTrees {
     /// <summary>
     /// Disposes unmanaged (unsafe, raw) objects.
     /// </summary>
-    protected virtual unsafe void DisposeUnmanagedResources() {
+    protected virtual void DisposeUnmanagedResources() {
     }
 
     /// <summary>

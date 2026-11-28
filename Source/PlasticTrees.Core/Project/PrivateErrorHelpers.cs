@@ -26,9 +26,9 @@ namespace PlasticTrees {
       Type[] typeArgs;
       if (type.GetTypeInfo().IsGenericType && type.GetGenericTypeDefinition() == wrapper && (typeArgs = type.GenericTypeArguments).Length == 1) {
         return typeArgs[0];
-      } else {
-        return type;
       }
+
+      return type;
     }
 
     /// <summary>

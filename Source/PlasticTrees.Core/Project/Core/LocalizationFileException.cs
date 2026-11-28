@@ -6,6 +6,7 @@
  */
 
 using System;
+using System.Runtime.Serialization;
 
 namespace PlasticTrees.Core {
   internal class LocalizationFileException : LocalizationException {
@@ -16,7 +17,7 @@ namespace PlasticTrees.Core {
     [Obsolete]
 #endif
     protected LocalizationFileException(
-    System.Runtime.Serialization.SerializationInfo info,
-    System.Runtime.Serialization.StreamingContext context) : base(info, context) { }
+    SerializationInfo info,
+    StreamingContext context) : base(info, context) { }
   }
 }

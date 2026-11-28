@@ -7,6 +7,7 @@
 
 using System;
 using System.Globalization;
+using System.IO;
 
 namespace PlasticTrees.Logging {
   /// <summary>A single structured log event.</summary>
@@ -36,7 +37,7 @@ namespace PlasticTrees.Logging {
 
     /// <summary>Returns a readable representation of this event.</summary>
     public override string ToString() {
-      var source = string.IsNullOrEmpty(SourceTypeName) ? string.Empty : string.Format(CultureInfo.InvariantCulture, " [{0}{1}]", SourceTypeName, string.IsNullOrEmpty(SourceFileName) ? string.Empty : " (" + System.IO.Path.GetFileName(SourceFileName) + ")");
+      var source = string.IsNullOrEmpty(SourceTypeName) ? string.Empty : string.Format(CultureInfo.InvariantCulture, " [{0}{1}]", SourceTypeName, string.IsNullOrEmpty(SourceFileName) ? string.Empty : " (" + Path.GetFileName(SourceFileName) + ")");
       var result = string.Format(CultureInfo.InvariantCulture, "{0:yyyy-MM-dd HH:mm:ss.fff} [{1,-8}]{2} {3}", Timestamp, Level, source, Message);
       return Exception == null ? result : result + Environment.NewLine + Exception;
     }
