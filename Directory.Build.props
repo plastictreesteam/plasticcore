@@ -89,7 +89,7 @@
     <!-- Local builds should embed PDBs so we never lose them when a subsequent build occurs. -->
     <DebugType Condition=" '$(CI)' != 'true' and '$(TF_BUILD)' != 'true' ">embedded</DebugType>
 
-    <PackageProjectUrl>https://github.com/plastictrees/ce-amulet</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/plastictreesteam/plasticcore</PackageProjectUrl>
     <Authors>PlasticTrees;imthys</Authors>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>

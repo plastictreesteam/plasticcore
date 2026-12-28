@@ -10,21 +10,22 @@
     <File Path=".gitignore" />
     <File Path="Directory.Build.props" />
     <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
     <File Path="LICENSE" />
     <File Path="README.md" />
-   </Folder>
-   <Folder Name="/Main/">
-      <Project Path="Source/PlasticTrees.Core/Project/PlasticTrees.Core.csproj">
-        <Platform Solution="*|AnyCPU" Project="AnyCPU" />
-        <Platform Solution="*|x64" Project="x64" />
-        <Platform Solution="*|x86" Project="x86" />
-      </Project>
-    </Folder>
-    <Folder Name="/Tests/">
-      <Project Path="Source/PlasticTrees.Core/Test/PlasticTrees.Core.Tests.csproj">
-        <Platform Solution="*|AnyCPU" Project="AnyCPU" />
-        <Platform Solution="*|x64" Project="x64" />
-        <Platform Solution="*|x86" Project="x86" />
-      </Project>
-	</Folder>
+  </Folder>
+  <Folder Name="/Main/">
+    <Project Path="Source/PlasticTrees.Core/Project/PlasticTrees.Core.csproj">
+      <Platform Solution="*|AnyCPU" Project="AnyCPU" />
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|x86" Project="x86" />
+    </Project>
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Source/PlasticTrees.Core/Test/PlasticTrees.Core.Tests.csproj">
+      <Platform Solution="*|AnyCPU" Project="AnyCPU" />
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|x86" Project="x86" />
+    </Project>
+  </Folder>
 </Solution>
