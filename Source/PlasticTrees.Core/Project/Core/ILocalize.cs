@@ -8,53 +8,62 @@
 using PlasticTrees.IO;
 
 namespace PlasticTrees.Core {
-  /// The dynamic localization manager.
+  /// <summary>
+  ///   The dynamic localization manager.
   /// </summary>
   public interface ILocalize {
     /// <summary>
-    /// Invoked when a new language has been loaded.
+    ///   Invoked when a new language has been loaded.
     /// </summary>
     event LanguageChangedEventHandler? LanguageChanged;
 
-    /// <summary>The language of the currently loaded localization file.</summary>
+    /// <summary>
+    ///   The language of the currently loaded localization file.
+    /// </summary>
     Language CurrentLanguage { get; }
 
     /// <summary>
-    /// The locale code (like <c>en-US</c>) of the currently loaded file,
-    /// or <see langword="null"/> if the file doesn't specify one.
+    ///   The locale code (like <c>en-US</c>) of the currently loaded file,
+    ///   or <see langword="null"/> if the file doesn't specify one.
     /// </summary>
     string? CurrentLocale { get; }
 
     /// <summary>
-    /// Loads a localization file like <c>russet_english.json</c>.
+    ///   Loads a localization file like <c>russet_english.json</c>.
     /// </summary>
-    /// <param name="path">The path to the localization file.</param>
+    /// <param name="path">
+    ///   The path to the localization file.
+    /// </param>
     void LoadFile(FileSystemPath path);
 
     /// <summary>
-    /// Gets a localized string from a key.
+    ///   Gets a localized string from a key.
     /// </summary>
-    /// <param name="key">The key of the localization item.</param>
+    /// <param name="key">
+    ///   The key of the localization item.
+    /// </param>
     /// <returns>
-    /// The localized string that matches the item's key.
+    ///   The localized string that matches the item's key.
     /// </returns>
     /// <exception cref="LocalizationStringNotFoundException">
-    /// Thrown if the localized string is not found.
+    ///   Thrown if the localized string is not found.
     /// </exception>
     string? Get(string key);
 
     /// <summary>
-    /// Tries to get a localized string from a key.
+    ///   Tries to get a localized string from a key.
     /// </summary>
-    /// <param name="key">The key of the localization item.</param>
+    /// <param name="key">
+    ///   The key of the localization item.
+    /// </param>
     /// <param name="result">
-    /// The output string that returns the localized string that matches the item's key,
-    /// otherwise <see langword="null"/> if it's not found.
+    ///   The output string that returns the localized string that matches the item's key,
+    ///   otherwise <see langword="null"/> if it's not found.
     /// </param>
     /// <returns>
-    /// <see langword="true"/> on success, <see langword="false"/> if not.
-    /// If it's successful, then it will return the found localized item's value in to
-    /// <paramref name="result"/>, otherwise <see langword="null"/>.
+    ///   <see langword="true"/> on success, <see langword="false"/> if not.
+    ///   If it's successful, then it will return the found localized item's value in to
+    ///   <paramref name="result"/>, otherwise <see langword="null"/>.
     /// </returns>
     bool TryGet(string key, out string? result);
   }

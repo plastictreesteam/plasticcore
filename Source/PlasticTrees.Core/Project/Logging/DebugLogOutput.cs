@@ -15,8 +15,9 @@ namespace PlasticTrees.Logging {
     /// <inheritdoc />
     public void Write(LogEvent logEvent) {
       if (logEvent == null) throw new ArgumentNullException(nameof(logEvent));
-      Debug.WriteLine(logEvent.ToString());
+      Trace.WriteLine(logEvent.ToString());
     }
+
     /// <inheritdoc />
     public void Dispose() {
       GC.SuppressFinalize(this);

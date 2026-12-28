@@ -9,13 +9,19 @@ using System;
 using System.IO;
 
 namespace PlasticTrees.Logging {
-  /// <summary>Appends events to a text file.</summary>
+  /// <summary>
+  ///   Appends events to a text file.
+  /// </summary>
   public sealed class FileLogOutput : ILogOutput {
     private readonly StreamWriter _writer;
     private readonly object _sync = new();
 
-    /// <summary>Opens a file for appending log events, creating its directory if needed.</summary>
-    /// <param name="path">The path of the log file.</param>
+    /// <summary>
+    ///   Opens a file for appending log events, creating its directory if needed.
+    /// </summary>
+    /// <param name="path">
+    ///   The path of the log file.
+    /// </param>
     public FileLogOutput(string path) {
       if (string.IsNullOrWhiteSpace(path)) throw new ArgumentNullException(nameof(path));
       var directory = Path.GetDirectoryName(Path.GetFullPath(path));
@@ -31,6 +37,7 @@ namespace PlasticTrees.Logging {
       if (logEvent == null) throw new ArgumentNullException(nameof(logEvent));
       lock (_sync) _writer.WriteLine(logEvent.ToString());
     }
+
     /// <inheritdoc />
     public void Dispose() {
       lock (_sync)

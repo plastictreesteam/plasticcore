@@ -14,6 +14,9 @@ using Newtonsoft.Json.Linq;
 using PlasticTrees.IO;
 
 namespace PlasticTrees.Core {
+  /// <summary>
+  ///   The dynamic localization manager.
+  /// </summary>
   public sealed class Localize : ILocalize {
     private const string LanguageKey = "language";
     private const string LocaleKey = "locale";
@@ -31,13 +34,30 @@ namespace PlasticTrees.Core {
     }
 
     private volatile Snapshot _current =
-      new(Language.English, null, new Dictionary<string, string?>(StringComparer.Ordinal));
+      new(Language.English, null, [with(StringComparer.Ordinal)]);
 
+    /// <summary>
+    ///   Invoked when a new language has been loaded.
+    /// </summary>
     public event LanguageChangedEventHandler? LanguageChanged;
 
+    /// <summary>
+    ///   The language of the currently loaded localization file.
+    /// </summary>
     public Language CurrentLanguage => _current.Language;
+
+    /// <summary>
+    ///   The locale code (like <c>en-US</c>) of the currently loaded file,
+    ///   or <see langword="null"/> if the file doesn't specify one.
+    /// </summary>
     public string? CurrentLocale => _current?.Locale;
 
+    /// <summary>
+    ///   Loads a localization file like <c>russet_english.json</c>.
+    /// </summary>
+    /// <param name="path">
+    ///   The path to the localization file.
+    /// </param>
     public void LoadFile(FileSystemPath path) {
       JObject root;
 
@@ -59,10 +79,37 @@ namespace PlasticTrees.Core {
       LanguageChanged?.Invoke(this, new LanguageChangedEventArgs(language, oldLanguage));
     }
 
+    /// <summary>
+    ///   Gets a localized string from a key.
+    /// </summary>
+    /// <param name="key">
+    ///   The key of the localization item.
+    /// </param>
+    /// <returns>
+    ///   The localized string that matches the item's key.
+    /// </returns>
+    /// <exception cref="LocalizationStringNotFoundException">
+    ///   Thrown if the localized string is not found.
+    /// </exception>
     public string? Get(string key) {
       return TryGet(key, out var result) ? result : throw new LocalizationStringNotFoundException(PrivateErrorHelpers.Format(SR.LocaleStringMissing, key));
     }
 
+    /// <summary>
+    ///   Tries to get a localized string from a key.
+    /// </summary>
+    /// <param name="key">
+    ///   The key of the localization item.
+    /// </param>
+    /// <param name="result">
+    ///   The output string that returns the localized string that matches the item's key,
+    ///   otherwise <see langword="null"/> if it's not found.
+    /// </param>
+    /// <returns>
+    ///   <see langword="true"/> on success, <see langword="false"/> if not.
+    ///   If it's successful, then it will return the found localized item's value in to
+    ///   <paramref name="result"/>, otherwise <see langword="null"/>.
+    /// </returns>
     public bool TryGet(string key, out string? result) {
       if (key != null && _current.Strings.TryGetValue(key, out result))
         return true;

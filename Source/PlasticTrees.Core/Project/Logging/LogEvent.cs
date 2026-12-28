@@ -8,34 +8,63 @@
 using System;
 using System.Globalization;
 using System.IO;
+using System.Runtime.Serialization;
+
+using Newtonsoft.Json;
 
 namespace PlasticTrees.Logging {
-  /// <summary>A single structured log event.</summary>
-  public sealed class LogEvent {
-    /// <summary>Creates a log event.</summary>
-    public LogEvent(DateTime timestamp, LogLevel level, string message, Exception? exception = null, string? sourceFileName = null, string? sourceTypeName = null) {
-      Timestamp = timestamp;
-      Level = level;
-      Message = message ?? string.Empty;
-      Exception = exception;
-      SourceFileName = sourceFileName;
-      SourceTypeName = sourceTypeName;
-    }
+  /// <summary>
+  ///   A single structured log event.
+  /// </summary>
+  [Serializable]
+  [DataContract]
+  [JsonObject]
+  public sealed class LogEvent(DateTime timestamp, LogLevel level, string message, Exception? exception = null, string? sourceFileName = null, string? sourceTypeName = null) {
+    /// <summary>
+    ///   The local time at which the event was created.
+    /// </summary>
+    [DataMember]
+    [JsonProperty]
+    public DateTime Timestamp { get; } = timestamp;
 
-    /// <summary>The local time at which the event was created.</summary>
-    public DateTime Timestamp { get; }
-    /// <summary>The event severity.</summary>
-    public LogLevel Level { get; }
-    /// <summary>The rendered event message.</summary>
-    public string Message { get; }
-    /// <summary>The exception associated with the event, if any.</summary>
-    public Exception? Exception { get; }
-    /// <summary>The source file name, when debug symbols are available.</summary>
-    public string? SourceFileName { get; }
-    /// <summary>The fully qualified type name that issued the event, when available.</summary>
-    public string? SourceTypeName { get; }
+    /// <summary>
+    ///   The event severity.
+    /// </summary>
+    [DataMember]
+    [JsonProperty]
+    public LogLevel Level { get; } = level;
 
-    /// <summary>Returns a readable representation of this event.</summary>
+    /// <summary>
+    ///   The rendered event message.
+    /// </summary>
+    [DataMember]
+    [JsonProperty]
+    public string Message { get; } = message ?? string.Empty;
+
+    /// <summary>
+    ///   The exception associated with the event, if any.
+    /// </summary>
+    [IgnoreDataMember]
+    [JsonIgnore]
+    public Exception? Exception { get; } = exception;
+
+    /// <summary>
+    ///   The source file name, when debug symbols are available.
+    /// </summary>
+    [DataMember]
+    [JsonProperty]
+    public string? SourceFileName { get; } = sourceFileName;
+
+    /// <summary>
+    ///   The fully qualified type name that issued the event, when available.
+    /// </summary>
+    [DataMember]
+    [JsonProperty]
+    public string? SourceTypeName { get; } = sourceTypeName;
+
+    /// <summary>
+    ///   Returns a readable representation of this event.
+    /// </summary>
     public override string ToString() {
       var source = string.IsNullOrEmpty(SourceTypeName) ? string.Empty : string.Format(CultureInfo.InvariantCulture, " [{0}{1}]", SourceTypeName, string.IsNullOrEmpty(SourceFileName) ? string.Empty : " (" + Path.GetFileName(SourceFileName) + ")");
       var result = string.Format(CultureInfo.InvariantCulture, "{0:yyyy-MM-dd HH:mm:ss.fff} [{1,-8}]{2} {3}", Timestamp, Level, source, Message);

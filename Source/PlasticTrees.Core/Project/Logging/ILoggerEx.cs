@@ -6,10 +6,11 @@
  */
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 
 namespace PlasticTrees.Logging {
   /// <summary>
-  /// Extension methods for <seealso cref="ILogger"/>.
+  ///   Extension methods for <seealso cref="ILogger"/>.
   /// </summary>
   // ReSharper disable once InconsistentNaming
   public static class ILoggerEx {
@@ -25,7 +26,7 @@ namespace PlasticTrees.Logging {
       /// <summary>Formats and writes a message at the <seealso cref="LogLevel.Trace"/> level.</summary>
       /// <param name="format">A composite format string.</param>
       /// <param name="args">The values used to format the message.</param>
-      public void Trace(string format, params object?[]? args) {
+      public void Trace([StringSyntax(StringSyntaxAttribute.CompositeFormat)] string format, params object?[]? args) {
         logger.Log(LogLevel.Trace, format, args);
       }
 
@@ -46,7 +47,7 @@ namespace PlasticTrees.Logging {
       /// <param name="exception">The associated exception.</param>
       /// <param name="format">A composite format string.</param>
       /// <param name="args">The values used to format the message.</param>
-      public void Trace(Exception? exception, string format, params object?[]? args) {
+      public void Trace(Exception? exception, [StringSyntax(StringSyntaxAttribute.CompositeFormat)] string format, params object?[]? args) {
         logger.Log(LogLevel.Trace, exception, format, args);
       }
     }
@@ -65,7 +66,7 @@ namespace PlasticTrees.Logging {
       /// <summary>Formats and writes a message at the <seealso cref="LogLevel.Debug"/> level.</summary>
       /// <param name="format">A composite format string.</param>
       /// <param name="args">The values used to format the message.</param>
-      public void Debug(string format, params object?[]? args) {
+      public void Debug([StringSyntax(StringSyntaxAttribute.CompositeFormat)] string format, params object?[]? args) {
         logger.Log(LogLevel.Debug, format, args);
       }
 
@@ -86,7 +87,7 @@ namespace PlasticTrees.Logging {
       /// <param name="exception">The associated exception.</param>
       /// <param name="format">A composite format string.</param>
       /// <param name="args">The values used to format the message.</param>
-      public void Debug(Exception? exception, string format, params object?[]? args) {
+      public void Debug(Exception? exception, [StringSyntax(StringSyntaxAttribute.CompositeFormat)] string format, params object?[]? args) {
         logger.Log(LogLevel.Debug, exception, format, args);
       }
     }
@@ -105,7 +106,7 @@ namespace PlasticTrees.Logging {
       /// <summary>Formats and writes a message at the <seealso cref="LogLevel.Info"/> level.</summary>
       /// <param name="format">A composite format string.</param>
       /// <param name="args">The values used to format the message.</param>
-      public void Info(string format, params object?[]? args) {
+      public void Info([StringSyntax(StringSyntaxAttribute.CompositeFormat)] string format, params object?[]? args) {
         logger.Log(LogLevel.Info, format, args);
       }
 
@@ -126,7 +127,7 @@ namespace PlasticTrees.Logging {
       /// <param name="exception">The associated exception.</param>
       /// <param name="format">A composite format string.</param>
       /// <param name="args">The values used to format the message.</param>
-      public void Info(Exception? exception, string format, params object?[]? args) {
+      public void Info(Exception? exception, [StringSyntax(StringSyntaxAttribute.CompositeFormat)] string format, params object?[]? args) {
         logger.Log(LogLevel.Info, exception, format, args);
       }
     }
@@ -145,7 +146,7 @@ namespace PlasticTrees.Logging {
       /// <summary>Formats and writes a message at the <seealso cref="LogLevel.Warning"/> level.</summary>
       /// <param name="format">A composite format string.</param>
       /// <param name="args">The values used to format the message.</param>
-      public void Warning(string format, params object?[]? args) {
+      public void Warning([StringSyntax(StringSyntaxAttribute.CompositeFormat)] string format, params object?[]? args) {
         logger.Log(LogLevel.Warning, format, args);
       }
 
@@ -166,7 +167,7 @@ namespace PlasticTrees.Logging {
       /// <param name="exception">The associated exception.</param>
       /// <param name="format">A composite format string.</param>
       /// <param name="args">The values used to format the message.</param>
-      public void Warning(Exception? exception, string format, params object?[]? args) {
+      public void Warning(Exception? exception, [StringSyntax(StringSyntaxAttribute.CompositeFormat)] string format, params object?[]? args) {
         logger.Log(LogLevel.Warning, exception, format, args);
       }
     }
@@ -185,7 +186,7 @@ namespace PlasticTrees.Logging {
       /// <summary>Formats and writes a message at the <seealso cref="LogLevel.Error"/> level.</summary>
       /// <param name="format">A composite format string.</param>
       /// <param name="args">The values used to format the message.</param>
-      public void Error(string format, params object?[]? args) {
+      public void Error([StringSyntax(StringSyntaxAttribute.CompositeFormat)] string format, params object?[]? args) {
         logger.Log(LogLevel.Error, format, args);
       }
 
@@ -206,7 +207,7 @@ namespace PlasticTrees.Logging {
       /// <param name="exception">The associated exception.</param>
       /// <param name="format">A composite format string.</param>
       /// <param name="args">The values used to format the message.</param>
-      public void Error(Exception? exception, string format, params object?[]? args) {
+      public void Error(Exception? exception, [StringSyntax(StringSyntaxAttribute.CompositeFormat)] string format, params object?[]? args) {
         logger.Log(LogLevel.Error, exception, format, args);
       }
     }
@@ -225,7 +226,7 @@ namespace PlasticTrees.Logging {
       /// <summary>Formats and writes a message at the <seealso cref="LogLevel.Critical"/> level.</summary>
       /// <param name="format">A composite format string.</param>
       /// <param name="args">The values used to format the message.</param>
-      public void Critical(string format, params object?[]? args) {
+      public void Critical([StringSyntax(StringSyntaxAttribute.CompositeFormat)] string format, params object?[]? args) {
         logger.Log(LogLevel.Critical, format, args);
       }
 
@@ -246,7 +247,7 @@ namespace PlasticTrees.Logging {
       /// <param name="exception">The associated exception.</param>
       /// <param name="format">A composite format string.</param>
       /// <param name="args">The values used to format the message.</param>
-      public void Critical(Exception? exception, string format, params object?[]? args) {
+      public void Critical(Exception? exception, [StringSyntax(StringSyntaxAttribute.CompositeFormat)] string format, params object?[]? args) {
         logger.Log(LogLevel.Critical, exception, format, args);
       }
     }
@@ -265,7 +266,7 @@ namespace PlasticTrees.Logging {
       /// <summary>Formats and writes a message at the <seealso cref="LogLevel.Fatal"/> level.</summary>
       /// <param name="format">A composite format string.</param>
       /// <param name="args">The values used to format the message.</param>
-      public void Fatal(string format, params object?[]? args) {
+      public void Fatal([StringSyntax(StringSyntaxAttribute.CompositeFormat)] string format, params object?[]? args) {
         logger.Log(LogLevel.Fatal, format, args);
       }
 
@@ -286,7 +287,7 @@ namespace PlasticTrees.Logging {
       /// <param name="exception">The associated exception.</param>
       /// <param name="format">A composite format string.</param>
       /// <param name="args">The values used to format the message.</param>
-      public void Fatal(Exception? exception, string format, params object?[]? args) {
+      public void Fatal(Exception? exception, [StringSyntax(StringSyntaxAttribute.CompositeFormat)] string format, params object?[]? args) {
         logger.Log(LogLevel.Fatal, exception, format, args);
       }
     }

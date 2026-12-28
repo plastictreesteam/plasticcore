@@ -7,30 +7,30 @@
 
 using System;
 
+using PlasticTrees.Configuration;
+
 namespace PlasticTrees {
   /// <summary>
-  /// 
+  ///   Event data for the <see cref="ConfigurationManager.ConfigurationChanged"/> event.
   /// </summary>
-  public class ConfigurationChangedEventArgs : EventArgs {
+  /// <param name="key">
+  ///   THe key name of the changed property.
+  /// </param>
+  /// <param name="value">
+  ///   The value of the changed propertey
+  /// </param>
+  /// <exception cref="ArgumentNullException">
+  ///   Thrown if <paramref name="key"/> is passed as <see langword="null"/>.
+  /// </exception>
+  public class ConfigurationChangedEventArgs(string key, object? value) : EventArgs {
     /// <summary>
-    /// The key name of the property.
+    ///   The key name of the changed property.
     /// </summary>
-    public string Key { get; }
-    
-    /// <summary>
-    /// The value of the property.
-    /// </summary>
-    public object? Value { get; }
+    public string Key { get; } = key ?? throw new ArgumentNullException(nameof(key));
 
     /// <summary>
-    /// 
+    ///   The value of the changed property.
     /// </summary>
-    /// <param name="key"></param>
-    /// <param name="value"></param>
-    /// <exception cref="ArgumentNullException"></exception>
-    public ConfigurationChangedEventArgs(string key, object? value) {
-      Key = key ?? throw new ArgumentNullException(nameof(key));
-      Value = value;
-    }
+    public object? Value { get; } = value;
   }
 }

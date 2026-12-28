@@ -19,27 +19,27 @@ using PlasticTrees.Core;
 
 namespace PlasticTrees.Json {
   /// <summary>
-  /// A <see cref="JsonConverter"/> that serializes any <see cref="Exception"/> to a JSON
-  /// object and back.
+  ///   A <see cref="JsonConverter"/> that serializes any <see cref="Exception"/> to a JSON
+  ///   object and back.
   /// </summary>
   /// <remarks>
-  /// <para>
-  /// The JSON looks like this (members without a value are omitted):
-  /// <c>{ "type", "message", "stackTrace", "source", "helpLink", "hResult", "data",
-  /// "innerException" | "innerExceptions" }</c>.
-  /// </para>
-  /// <para>
-  /// <b>Security:</b> the "type" member is never used to look up a type by name. When
-  /// reading, only exception types on an allow-list (see <see cref="AllowType(Type)"/>) are
-  /// recreated; everything else becomes a <see cref="SerializedException"/>. This avoids the
-  /// classic "attacker picks the type to instantiate" deserialization problem.
-  /// </para>
-  /// <para>
-  /// <b>Limitations:</b> type-specific properties (such as <c>ArgumentException.ParamName</c>)
-  /// are not transferred, although they're normally reflected in the message. Values in
-  /// <see cref="Exception.Data"/> come back as scalars (string, number, bool...); complex values
-  /// come back as their JSON text. Stack traces are restored on a best-effort basis.
-  /// </para>
+  ///   <para>
+  ///     The JSON looks like this (members without a value are omitted):
+  ///     <c>{ "type", "message", "stackTrace", "source", "helpLink", "hResult", "data",
+  ///     "innerException" | "innerExceptions" }</c>.
+  ///   </para>
+  ///   <para>
+  ///     <b>Security:</b> the "type" member is never used to look up a type by name. When
+  ///     reading, only exception types on an allow-list (see <see cref="AllowType(Type)"/>) are
+  ///     recreated; everything else becomes a <see cref="SerializedException"/>. This avoids the
+  ///     classic "attacker picks the type to instantiate" deserialization problem.
+  ///   </para>
+  ///   <para>
+  ///     <b>Limitations:</b> type-specific properties (such as <c>ArgumentException.ParamName</c>)
+  ///     are not transferred, although they're normally reflected in the message. Values in
+  ///     <see cref="Exception.Data"/> come back as scalars (string, number, bool...); complex values
+  ///     come back as their JSON text. Stack traces are restored on a best-effort basis.
+  ///   </para>
   /// </remarks>
   public sealed class ExceptionConverter : JsonConverter {
     private const int DefaultMaxDepth = 16;

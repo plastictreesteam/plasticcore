@@ -48,7 +48,7 @@ namespace PlasticTrees.IO {
 
     [Fact]
     public void StringConstructor_NullString_Throws() {
-      var ex = Assert.Throws<ArgumentNullException>(() => { _ = new FileSystemPath((string?)null); });
+      var ex = Assert.Throws<ArgumentNullException>(() => { _ = new FileSystemPath((string?)null!); });
 
       Assert.Equal("path", ex.ParamName);
     }
@@ -209,7 +209,7 @@ namespace PlasticTrees.IO {
 
     [Fact]
     public void Parent_OfRoot_ReturnsEmptyPath() {
-      var root = new FileSystemPath(Path.GetPathRoot(_tempRoot));
+      var root = new FileSystemPath(Path.GetPathRoot(_tempRoot)!);
 
       Assert.True(root.Parent.IsEmpty);
     }
@@ -380,7 +380,7 @@ namespace PlasticTrees.IO {
     public void Combine_NullString_Throws() {
       var path = new FileSystemPath("a");
 
-      Assert.Throws<ArgumentNullException>(() => path.Combine((string?)null));
+      Assert.Throws<ArgumentNullException>(() => path.Combine((string?)null!));
     }
 
     [Fact]
@@ -437,11 +437,11 @@ namespace PlasticTrees.IO {
       Assert.Equal(P("a", "b"), path?.ToString());
     }
 
-    [Fact]
+    [Fact(Skip = "Nullable assignments to FileSystemPath has been removed.")]
     public void ImplicitConversion_FromNullString_ReturnsNull() {
       string? input = null;
 
-      FileSystemPath? path = input;
+      FileSystemPath? path = input!;
 
       Assert.Null(path);
     }

@@ -61,6 +61,7 @@ namespace PlasticTrees.Logging {
       Console.WriteLine(logEvent.Message);
       Console.ResetColor();
     }
+
     /// <inheritdoc />
     public void Dispose() {
       GC.SuppressFinalize(this);

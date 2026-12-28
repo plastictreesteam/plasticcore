@@ -141,4 +141,13 @@
   <data name="TypeMustBeConcreteExceptionType" xml:space="preserve">
     <value>The type must be a concrete exception type.</value>
   </data>
+  <data name="LoggerAlreadyBuilt" xml:space="preserve">
+    <value>The logger has already been built.</value>
+  </data>
+  <data name="MustHaveAtLeastOneConfiguredLogOutput" xml:space="preserve">
+    <value>The logger must have at least configured output.</value>
+  </data>
+  <data name="CommandLineObsoleteMessage" xml:space="preserve">
+    <value>Make use of 'System.CommandLine' or other alternatives instead of 'PlasticTrees.Util.CommandLine'.</value>
+  </data>
 </root>
