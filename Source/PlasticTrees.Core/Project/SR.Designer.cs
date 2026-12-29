@@ -88,6 +88,24 @@ namespace PlasticTrees {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Failed to add service of type: &apos;{0}&apos;..
+        /// </summary>
+        internal static string FailedToAddService {
+            get {
+                return ResourceManager.GetString("FailedToAddService", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to remove service &apos;{0}&apos; from the service container..
+        /// </summary>
+        internal static string FailedToRemoveService {
+            get {
+                return ResourceManager.GetString("FailedToRemoveService", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to An internal error within the application has occurred. Please report this issue to the developers..
         /// </summary>
         internal static string InternalExceptionMessage {
@@ -120,6 +138,15 @@ namespace PlasticTrees {
         internal static string MustHaveAtLeastOneConfiguredLogOutput {
             get {
                 return ResourceManager.GetString("MustHaveAtLeastOneConfiguredLogOutput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to get service &apos;{0}&apos; because it&apos;s unregistered..
+        /// </summary>
+        internal static string ServiceIsUnregistered {
+            get {
+                return ResourceManager.GetString("ServiceIsUnregistered", resourceCulture);
             }
         }
         

@@ -25,6 +25,7 @@ namespace PlasticTrees.Json {
     /// </summary>
     public string? RemoteStackTrace { get; }
 
+    /// <inheritdoc />
     public SerializedException(string? originalTypeName, string? message, string? remoteStackTrace, Exception? innerException)
       : base(message, innerException) {
       OriginalTypeName = originalTypeName;

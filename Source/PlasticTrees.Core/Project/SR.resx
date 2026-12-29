@@ -150,4 +150,13 @@
   <data name="CommandLineObsoleteMessage" xml:space="preserve">
     <value>Make use of 'System.CommandLine' or other alternatives instead of 'PlasticTrees.Util.CommandLine'.</value>
   </data>
+  <data name="FailedToAddService" xml:space="preserve">
+    <value>Failed to add service of type: '{0}'.</value>
+  </data>
+  <data name="FailedToRemoveService" xml:space="preserve">
+    <value>Failed to remove service '{0}' from the service container.</value>
+  </data>
+  <data name="ServiceIsUnregistered" xml:space="preserve">
+    <value>Failed to get service '{0}' because it's unregistered.</value>
+  </data>
 </root>

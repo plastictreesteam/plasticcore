@@ -2,6 +2,9 @@
   <PropertyGroup>
     <RootNamespace>PlasticTrees</RootNamespace>
     <AssemblyTitle>Plastic Trees core utility library</AssemblyTitle>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>..\..\PlasticTrees.Core.snk</AssemblyOriginatorKeyFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" />

@@ -10,15 +10,21 @@ using System.Runtime.Serialization;
 
 namespace PlasticTrees.Core {
   /// <summary>
-  /// Represents an error within the localization
-  /// utilities.
+  ///   Represents an error within the localization utilities.
   /// </summary>
 
   [Serializable]
   public class LocalizationException : CoreException {
+    /// <inheritdoc />
     public LocalizationException() { }
+
+    /// <inheritdoc />
     public LocalizationException(string message) : base(message) { }
+
+    /// <inheritdoc />
     public LocalizationException(string message, Exception inner) : base(message, inner) { }
+
+    /// <inheritdoc />
 #if !NETSTANDARD1_3 && !NET40_OR_GREATER
     [Obsolete]
 #endif

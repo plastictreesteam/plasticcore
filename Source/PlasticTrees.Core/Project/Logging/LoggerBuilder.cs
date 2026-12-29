@@ -75,7 +75,7 @@ namespace PlasticTrees.Logging {
     /// </summary>
     /// <typeparam name="T">
     ///   The type to exclude.
-    /// </param>
+    /// </typeparam>
     public LoggerBuilder ExcludeType<T>() =>
       ExcludeType(typeof(T));
 

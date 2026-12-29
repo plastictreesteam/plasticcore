@@ -9,12 +9,18 @@ using System;
 using System.Runtime.Serialization;
 
 namespace PlasticTrees.Core {
-
+  /// <summary>
+  ///   A <see cref="LocalizationException"/> about a missing localization string.
+  /// </summary>
   [Serializable]
   public class LocalizationStringNotFoundException : LocalizationException {
+    /// <inheritdoc />
     public LocalizationStringNotFoundException() { }
+    /// <inheritdoc />
     public LocalizationStringNotFoundException(string message) : base(message) { }
+    /// <inheritdoc />
     public LocalizationStringNotFoundException(string message, Exception inner) : base(message, inner) { }
+    /// <inheritdoc />
 #if !NETSTANDARD1_3 && !NET40_OR_GREATER
     [Obsolete]
 #endif
