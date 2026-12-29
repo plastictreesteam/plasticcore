@@ -48,13 +48,23 @@ namespace PlasticTrees.Services {
     ///   The service instance.
     /// </param>
     /// <exception cref="InvalidOperationException">
-    ///   Thrown if the container failed to add the service.
+    ///   Thrown if <paramref name="serviceInstance"/>'s type is not assignable to <paramref name="serviceType"/> or
+    ///   the container failed to add the service.
     /// </exception>
     public void AddService(Type serviceType, object serviceInstance) {
       if (serviceType is null)
         throw new ArgumentNullException(nameof(serviceType));
       if (serviceInstance is null)
         throw new ArgumentNullException(nameof(serviceInstance));
+
+      var serviceInstanceType = serviceInstance.GetType();
+
+      // validate whether the serviceInstance can be assignable to serviceType, because
+      // we can't just add foreign service instances associated with serviceType, and it may
+      // cause issues with users using GetService since it can return an instance with the
+      // unexpected type.
+      if (!serviceInstanceType.IsAssignableTo(serviceType))
+        throw new InvalidOperationException(PrivateErrorHelpers.Format(SR.FailedToAddServiceBecauseInvalidType, serviceType.FullName, serviceInstanceType.FullName));
 
       if (_services.TryAdd(serviceType, serviceInstance))
         return;
@@ -75,7 +85,8 @@ namespace PlasticTrees.Services {
     ///   Sets whether to promote this request to parent service containers too.
     /// </param>
     /// <exception cref="InvalidOperationException">
-    ///   Thrown if the container failed to add the service.
+    ///   Thrown if <paramref name="serviceInstance"/>'s type is not assignable to <paramref name="serviceType"/> or
+    ///   the container failed to add the service.
     /// </exception>
     public void AddService(Type serviceType, object serviceInstance, bool promote) {
       if (promote)
@@ -167,7 +178,25 @@ namespace PlasticTrees.Services {
             continue;
 
           var callback = service.Value;
-          instance = callback(this, serviceType);
+          var temporaryInstance = callback(this, serviceType);
+          if (temporaryInstance is null)
+            continue;
+
+          var serviceInstanceType = temporaryInstance.GetType();
+
+          // validate whether the serviceInstance can be assignable to serviceType, because
+          // we can't just add foreign service instances associated with serviceType, and it may
+          // cause issues with users using GetService since it can return an instance with the
+          // unexpected type.
+          if (!serviceInstanceType.IsAssignableTo(serviceType))
+            continue;
+
+          // make sure to not create a new instance when calling GetService again after successfully
+          // creating the instance in the previous calls to GetService.
+          if (_lazyServices.Remove(serviceType))
+            AddService(serviceType, temporaryInstance);
+
+          instance = temporaryInstance;
           break;
         }
       }
@@ -194,6 +223,7 @@ namespace PlasticTrees.Services {
 
       throw new InvalidOperationException(PrivateErrorHelpers.Format(SR.FailedToRemoveService, serviceType.FullName));
     }
+
     /// <summary>
     ///   Removes the service instance by type specified by <paramref name="serviceType"/>.
     /// </summary>

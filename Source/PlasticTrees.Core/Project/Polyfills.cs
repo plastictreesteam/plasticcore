@@ -1,6 +1,69 @@
-﻿#if !NET8_0_OR_GREATER
+﻿#if !NET5_0_OR_GREATER
 #pragma warning disable IDE0130 // Namespace does not match folder structure
-namespace System.Diagnostics.CodeAnalysis {
+namespace System {
+#pragma warning restore IDE0130 // Namespace does not match folder structure
+  using System.Diagnostics.CodeAnalysis;
+
+  internal static class TypePolyfills {
+    /// <summary>
+    ///   Determines whether the current type can be assigned to a variable of the specified
+    ///   <paramref name="targetType"/>.
+    /// </summary>
+    /// <param name="type">
+    ///   The current type.
+    /// </param>
+    /// <param name="targetType">
+    ///   The type to compare with the current type.
+    /// </param>
+    /// <returns>
+    ///   <see langword="true"/> if any of the following conditions is true:
+    ///   <list type="bullet">
+    ///     <item>
+    ///       <para>
+    ///         The current instance and <paramref name="targetType"/> represent the same type.
+    ///       </para>
+    ///     </item>
+    ///     <item>
+    ///       <para>
+    ///         The current type is derived either directly or indirectly from <paramref name="targetType"/>.
+    ///         The current type is derived directly from <paramref name="targetType"/> if it inherits from
+    ///         <paramref name="targetType"/>; the current type is derived indirectly from <paramref name="targetType"/>
+    ///         if it inherits from a succession of one or more classes that inherit from <paramref name="targetType"/>.
+    ///       </para>
+    ///     </item>
+    ///     <item>
+    ///       <para>
+    ///         <paramref name="targetType"/> is an interface that the current type implements.
+    ///       </para>
+    ///     </item>
+    ///     <item>
+    ///       <para>
+    ///         The current type is a generic type parameter, and <paramref name="targetType"/> represents one of the
+    ///         constraints of the current type.
+    ///       </para>
+    ///     </item>
+    ///     <item>
+    ///       <para>
+    ///         The current type represents a value type, and <paramref name="targetType"/> represents <see cref="Nullable{T}"/>
+    ///         (<c>Nullable(Of T)</c> in Visual Basic).
+    ///       </para>
+    ///     </item>
+    ///   </list>
+    ///   <see langword="false"/> if none of these conditions are true, or if <paramref name="targetType"/> is <see langword="null"/>.
+    /// </returns>
+    public static bool IsAssignableTo(this Type type, [NotNullWhen(true)] Type? targetType) {
+      if (type is null)
+        throw new ArgumentNullException(nameof(type));
+
+      return targetType?.IsAssignableFrom(type) ?? false;
+    }
+  }
+}
+#endif // !NET5_0_OR_GREATER
+
+#if !NET8_0_OR_GREATER
+#pragma warning disable IDE0130 // Namespace does not match folder structure
+  namespace System.Diagnostics.CodeAnalysis {
 #pragma warning restore IDE0130 // Namespace does not match folder structure
   /// <summary>Specifies the syntax used in a string.</summary>
   [AttributeUsage(AttributeTargets.Parameter | AttributeTargets.Field | AttributeTargets.Property, AllowMultiple = false, Inherited = false)]
@@ -66,7 +129,9 @@ namespace System.Diagnostics.CodeAnalysis {
 #endif
 
 #if !NETCOREAPP2_0_OR_GREATER
+#pragma warning disable IDE0130 // Namespace does not match folder structure
 namespace System.Collections.Generic {
+#pragma warning restore IDE0130 // Namespace does not match folder structure
   /// <summary>Provides downlevel polyfills for dictionary instance methods.</summary>
   internal static class DictionaryPolyfills {
     public static bool TryAdd<TKey, TValue>(this IDictionary<TKey, TValue> dictionary, TKey key, TValue value) {

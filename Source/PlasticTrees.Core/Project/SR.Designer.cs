@@ -97,6 +97,15 @@ namespace PlasticTrees {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Failed to add service of type &apos;{0}&apos; because the service instance (&apos;{1}&apos;) is not assignable to &apos;{0}&apos;..
+        /// </summary>
+        internal static string FailedToAddServiceBecauseInvalidType {
+            get {
+                return ResourceManager.GetString("FailedToAddServiceBecauseInvalidType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Failed to remove service &apos;{0}&apos; from the service container..
         /// </summary>
         internal static string FailedToRemoveService {

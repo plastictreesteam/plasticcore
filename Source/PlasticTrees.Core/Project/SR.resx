@@ -159,4 +159,7 @@
   <data name="ServiceIsUnregistered" xml:space="preserve">
     <value>Failed to get service '{0}' because it's unregistered.</value>
   </data>
+  <data name="FailedToAddServiceBecauseInvalidType" xml:space="preserve">
+    <value>Failed to add service of type '{0}' because the service instance ('{1}') is not assignable to '{0}'.</value>
+  </data>
 </root>
