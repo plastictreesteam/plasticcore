@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/**"
       - "src/**"
+      - "Source/**"
       - "Directory.Build.props"
       - "Directory.Packages.props"
       - "global.json"
@@ -19,6 +20,7 @@ on:
     paths:
       - ".github/workflows/**"
       - "src/**"
+      - "Source/**"
       - "Directory.Build.props"
       - "Directory.Packages.props"
       - "global.json"
